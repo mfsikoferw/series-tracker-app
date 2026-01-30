@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <main>
+            <!-- Search Section -->
+            <section class="search-section">
+                <h2>Hinzufügen</h2>
+                <div class="add-tabs">
+                    <button id="seriesTabBtn" class="tab-btn active">Serie / Film</button>
+                    <button id="youtubeTabBtn" class="tab-btn">YouTube Video</button>
+                </div>
+
+                <!-- Series Search -->
+                <div id="seriesSearchPanel" class="search-panel">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Serie oder Film suchen...">
+                        <button id="searchBtn">Suchen</button>
+                    </div>
+                    <div id="searchResults" class="search-results"></div>
+                </div>
+
+                <!-- YouTube Video Input -->
+                <div id="youtubeSearchPanel" class="search-panel" style="display: none;">
+                    <form id="youtubeForm" class="youtube-form">
+                        <input type="text" id="youtubeTitle" placeholder="Titel..." required>
+
+                        <div class="date-type-selector">
+                            <label>
+                                <input type="radio" name="dateType" value="single" checked>
+                                Einzeldatum
+                            </label>
+                            <label>
+                                <input type="radio" name="dateType" value="recurring">
+                                Wiederkehrender Tag
+                            </label>
+                        </div>
+
+                        <input type="date" id="youtubeDate" class="date-input">
+
+                        <select id="youtubeRecurringDay" class="date-input" style="display: none;">
+                            <option value="">Wochentag auswählen...</option>
+                            <option value="0">Montag</option>
+                            <option value="1">Dienstag</option>
+                            <option value="2">Mittwoch</option>
+                            <option value="3">Donnerstag</option>
+                            <option value="4">Freitag</option>
+                            <option value="5">Samstag</option>
+                            <option value="6">Sonntag</option>
+                        </select>
+
+                        <div id="recurringDateRange" class="recurring-date-range" style="display: none;">
+                            <label>Start (optional):</label>
+                            <input type="date" id="recurringStartDate" class="date-input">
+                            <label>Ende (optional):</label>
+                            <input type="date" id="recurringEndDate" class="date-input">
+                        </div>
+
+                        <input type="file" id="youtubeImage" accept="image/png, image/jpeg, image/jpg" required>
+                        <button type="submit" id="addYoutubeBtn">Hinzufügen</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Date Correction Section -->
+            <section class="correction-section">
+                <button id="toggleCorrectionBtn" class="toggle-btn">Korrektur</button>
+                <div id="correctionPanel" class="correction-panel" style="display: none;">
+                    <div class="correction-controls">
+                        <select id="correctionSeriesSelect">
+                            <option value="">Serie auswählen...</option>
+                        </select>
+                        <div class="correction-input-group">
+                            <button id="minusDayBtn" class="correction-btn">-</button>
+                            <input type="number" id="dayOffsetInput" value="1" min="1" max="30">
+                            <button id="plusDayBtn" class="correction-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- My Series Section -->
+            <section class="series-section">
+                <button id="toggleSeriesBtn" class="toggle-btn">Serien</button>
+                <div id="seriesListContainer" class="series-list-container">
+                    <div id="seriesList" class="series-list"></div>
+                </div>
+            </section>
+
+            <!-- My Movies Section -->
+            <section class="movies-section">
+                <button id="toggleMoviesBtn" class="toggle-btn">Filme</button>
+                <div id="moviesListContainer" class="movies-list-container">
+                    <div id="moviesList" class="movies-list"></div>
+                </div>
+            </section>
+
+            <!-- My YouTube Videos Section -->
+            <section class="youtube-section">
+                <button id="toggleYoutubeBtn" class="toggle-btn">Youtube</button>
+                <div id="youtubeListContainer" class="youtube-list-container">
+                    <div id="youtubeList" class="youtube-list"></div>
+                </div>
+            </section>
+
+            <!-- Watchlist Section -->
+            <section class="watchlist-section">
+                <button id="toggleWatchlistBtn" class="toggle-btn">Watchlist</button>
+                <div id="watchlistContainer" class="watchlist-container">
+                    <div id="watchlistContent" class="watchlist-content"></div>
+                </div>
+            </section>
+
+            <!-- Calendar Section -->
+            <section class="calendar-section">
+                <div class="calendar-header">
+                    <button id="prevMonth">&lt;</button>
+                    <h2 id="calendarTitle">Kalender</h2>
+                    <button id="nextMonth">&gt;</button>
+                </div>
+                <div id="calendar" class="calendar"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}?v=21"></script>
+</body>
+</html>
